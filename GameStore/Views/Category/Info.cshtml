@@ -1,0 +1,34 @@
+﻿@model GameStore.ViewModels.GamesByCategoryViewModel
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>title</title>
+</head>
+<body>
+<h1>Selected Category : @Model.CategoryName</h1>
+@if (!Model.Games.Any())
+{
+    <p>IDI NAHUY</p>
+}
+else
+{
+    <ul>@foreach(var game in Model.Games)
+        {
+            <li>
+                <a asp-controller="ComputerGame" asp-action="Info" asp-route-id="@game.Id">@game.Title</a> - @game.Price
+            </li>
+        }
+    
+    </ul>
+}
+
+<a asp-action="Index">Back to Index</a>
+
+</body>
+</html>

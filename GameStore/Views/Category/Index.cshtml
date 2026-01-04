@@ -1,0 +1,26 @@
+﻿@model List<GameStore.Models.Category>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>title</title>
+</head>
+<body>
+
+<h1>Categories :</h1>
+<ul>@foreach(var category in Model)
+    {
+        <li>
+            <a asp-controller="Category" asp-action="Info" asp-route-id="@category.Id">@category.Name</a>
+        </li>
+    }
+    
+</ul>
+
+</body>
+</html>

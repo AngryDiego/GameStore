@@ -7,7 +7,6 @@
     </PropertyGroup>
 
     <ItemGroup>
-      <Folder Include="Views\Category\" />
       <Folder Include="Views\ComputerGame\" />
       <Folder Include="Views\Customer\" />
       <Folder Include="Views\Order\" />
