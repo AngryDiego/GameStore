@@ -1,0 +1,41 @@
+﻿@model GameStore.ViewModels.OrderCreateViewModel;
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Order</title>
+</head>
+<body>
+
+
+<form asp-action="Create" method="post">
+
+
+    <label>CUMstomer :</label>
+    <select asp-for="SelectedCustomerId">
+        @foreach (var c in Model.CustomersList)
+        {
+            <option value="@c.Id">@c.Name</option>
+        }
+    </select>
+    <label>CUMputer game :</label>
+    <select asp-for="SelectedGameId">
+        @foreach (var g in Model.ComputerGameList)
+        {
+            <option value="@g.Id">@g.Title | Price :@g.Price</option>
+        }
+    </select>
+    
+    <button type="submit">Submit</button>
+</form>
+
+<br/>
+
+<a asp-action="Index">Back to Index</a>
+</body>
+</html>

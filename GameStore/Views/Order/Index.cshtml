@@ -1,0 +1,45 @@
+﻿@model List<GameStore.Models.Order>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Create Order</title>
+</head>
+<body>
+
+@if (!Model.Any())
+{
+    <p>Please create an order.</p>
+    <br/>
+    <a asp-action="Create">Create Order</a>
+}
+else
+{
+    <table>
+        <tr>
+            <th>Order id</th>
+            <th>Customer id</th>
+            <th>Computer game id</th>
+            <th>Date</th>
+        </tr>
+        @foreach (var order in Model)
+        {
+            <tr>
+                <td>@order.Id</td>
+                <td>@order.CustomerId</td>
+                <td>@order.ComputerGameId</td>
+                <td>@order.OrderDate</td>
+            </tr>
+        }
+    </table>
+    
+    <br/>
+    <a asp-action="Create">Create Order</a>
+}
+</body>
+</html>

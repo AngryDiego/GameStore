@@ -1,0 +1,32 @@
+﻿@model List<GameStore.Models.ComputerGame>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>title</title>
+</head>
+<body>
+<h1>Games :</h1>
+<table>
+    <tr>
+        <th>Title</th>
+        <th>Price</th>
+        <th></th>
+    </tr>
+    @foreach (var game in Model)
+    {
+        <tr>
+            <td>@game.Title</td>
+            <td>@game.Price</td>
+            <td><a asp-action="Info" asp-route-id="@game.Id">Info</a></td>
+        </tr>
+    }
+    
+</table>
+</body>
+</html>

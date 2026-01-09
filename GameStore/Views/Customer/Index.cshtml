@@ -1,0 +1,22 @@
+﻿@model List<GameStore.Models.Customer>
+
+@{
+    Layout = null;
+}
+
+<!DOCTYPE html>
+
+<html>
+<head>
+    <title>Customers</title>
+</head>
+<body>
+<ul>@foreach(var customer in Model)
+    {
+        <li>
+            <p>@customer.Name</p>
+        </li>
+    }
+</ul>
+</body>
+</html>
